@@ -1,0 +1,3 @@
+Tables: ['django_migrations', 'sqlite_sequence', 'auth_group_permissions', 'auth_user_groups', 'auth_user_user_permissions', 'django_admin_log', 'django_content_type', 'auth_permission', 'auth_group', 'auth_user', 'django_session', 'my_app_book', 'my_app_borrowrecord']
+Table my_app_borrowrecord exists: True
+Migrations for my_app: [('my_app', '0001_initial'), ('my_app', '0002_borrowrecord')]

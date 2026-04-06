@@ -1,0 +1,66 @@
+{% extends 'my_app/base.html' %}
+
+{% block title %}Acquire New Book - Library Manager{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto w-full px-4 py-20">
+    <div class="bg-white rounded-[3rem] shadow-2xl shadow-indigo-100/50 p-10 md:p-16 border border-gray-50 animate-fade-in">
+        <div class="mb-12">
+            <a href="{% url 'browse_books' %}" class="text-xs font-black uppercase tracking-[0.3em] text-indigo-400 hover:text-indigo-600 transition-colors flex items-center gap-2 mb-6">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                Return to Discovery
+            </a>
+            <h1 class="text-4xl md:text-5xl font-black text-gray-900 leading-tight">
+                Acquire <br/>
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-indigo-600">New Wisdom</span>
+            </h1>
+            <p class="mt-4 text-gray-400 font-medium">Manually catalog a unique specimen into your archive.</p>
+        </div>
+
+        <form action="{% url 'add_book' %}" method="post" class="space-y-8">
+            {% csrf_token %}
+            
+            <div class="space-y-3">
+                <label class="text-xs font-black uppercase tracking-widest text-gray-400 ml-4">Masterpiece Title</label>
+                <input type="text" name="title" placeholder="Enter the full title..." required
+                    class="w-full bg-gray-50 border-2 border-transparent focus:border-purple-500 focus:bg-white rounded-2xl px-6 py-4 font-bold text-gray-800 transition-all outline-none">
+            </div>
+
+            <div class="space-y-3">
+                <label class="text-xs font-black uppercase tracking-widest text-gray-400 ml-4">Author / Creator</label>
+                <input type="text" name="author" placeholder="Who brought this to life?"
+                    class="w-full bg-gray-50 border-2 border-transparent focus:border-purple-500 focus:bg-white rounded-2xl px-6 py-4 font-bold text-gray-800 transition-all outline-none">
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="space-y-3">
+                    <label class="text-xs font-black uppercase tracking-widest text-gray-400 ml-4">Identifier (ISBN)</label>
+                    <input type="text" name="isbn" placeholder="Optional ISBN"
+                        class="w-full bg-gray-50 border-2 border-transparent focus:border-purple-500 focus:bg-white rounded-2xl px-6 py-4 font-bold text-gray-800 transition-all outline-none">
+                </div>
+                <div class="space-y-3">
+                    <label class="text-xs font-black uppercase tracking-widest text-gray-400 ml-4">Visual Key (Cover ID)</label>
+                    <input type="text" name="cover_id" placeholder="Optional OpenLibrary ID"
+                        class="w-full bg-gray-50 border-2 border-transparent focus:border-purple-500 focus:bg-white rounded-2xl px-6 py-4 font-bold text-gray-800 transition-all outline-none">
+                </div>
+            </div>
+
+            <div class="pt-6">
+                <button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-black py-5 rounded-2xl transition-all hover:scale-[1.02] active:scale-[0.98] shadow-xl shadow-purple-100 flex items-center justify-center gap-3">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                    Catalog in Archive
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    main {
+        align-items: center;
+        justify-content: center;
+        display: flex;
+        flex-grow: 1;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'my_app/base.html' %}
+
+{% block title %}Edit Book - Library Manager{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto w-full px-4 py-20">
+    <div class="bg-white rounded-[3rem] shadow-2xl shadow-indigo-100/50 p-10 md:p-16 border border-gray-50 animate-fade-in">
+        <div class="mb-12">
+            <a href="{% url 'my_collection' %}" class="text-xs font-black uppercase tracking-[0.3em] text-indigo-400 hover:text-indigo-600 transition-colors flex items-center gap-2 mb-6">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                Back to Archive
+            </a>
+            <h1 class="text-4xl md:text-5xl font-black text-gray-900 leading-tight">
+                Refine <br/>
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600">The Record</span>
+            </h1>
+        </div>
+
+        <form method="post" class="space-y-8">
+            {% csrf_token %}
+            
+            <div class="space-y-3">
+                <label class="text-xs font-black uppercase tracking-widest text-gray-400 ml-4">Masterpiece Title</label>
+                <input type="text" name="title" value="{{ book.title }}" required
+                    class="w-full bg-gray-50 border-2 border-transparent focus:border-indigo-500 focus:bg-white rounded-2xl px-6 py-4 font-bold text-gray-800 transition-all outline-none">
+            </div>
+
+            <div class="space-y-3">
+                <label class="text-xs font-black uppercase tracking-widest text-gray-400 ml-4">Author / Creator</label>
+                <input type="text" name="author" value="{{ book.author }}"
+                    class="w-full bg-gray-50 border-2 border-transparent focus:border-indigo-500 focus:bg-white rounded-2xl px-6 py-4 font-bold text-gray-800 transition-all outline-none">
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="space-y-3">
+                    <label class="text-xs font-black uppercase tracking-widest text-gray-400 ml-4">Identifier (ISBN)</label>
+                    <input type="text" name="isbn" value="{{ book.isbn }}"
+                        class="w-full bg-gray-50 border-2 border-transparent focus:border-indigo-500 focus:bg-white rounded-2xl px-6 py-4 font-bold text-gray-800 transition-all outline-none">
+                </div>
+                <div class="space-y-3">
+                    <label class="text-xs font-black uppercase tracking-widest text-gray-400 ml-4">Visual Key (Cover ID)</label>
+                    <input type="text" name="cover_id" value="{{ book.cover_id }}"
+                        class="w-full bg-gray-50 border-2 border-transparent focus:border-indigo-500 focus:bg-white rounded-2xl px-6 py-4 font-bold text-gray-800 transition-all outline-none">
+                </div>
+            </div>
+
+            <div class="pt-6">
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-black py-5 rounded-2xl transition-all hover:scale-[1.02] active:scale-[0.98] shadow-xl shadow-indigo-100 flex items-center justify-center gap-3">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    Preserve Changes
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    main {
+        align-items: center;
+        justify-content: center;
+        display: flex;
+        flex-grow: 1;
+    }
+</style>
+{% endblock %}
